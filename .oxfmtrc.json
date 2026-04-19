@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": true,
+  "printWidth": 100,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "experimentalTailwindcss": {
+    "stylesheet": "./src/styles.css",
+    "attributes": ["class", "className"],
+    "functions": ["cn", "variants"]
+  },
+  "experimentalSortImports": {
+    "groups": [
+      ["side-effect"],
+      ["external", "builtin"],
+      ["internal"],
+      ["parent", "sibling", "index"]
+    ],
+    "internalPattern": ["@/"]
+  }
+}
