@@ -42,6 +42,7 @@ const twMergeConfig = {
         "shadow-border-focused",
         "shadow-border-focus-visible",
         "shadow-body",
+        "shadow-flyover",
       ],
       "font-weight": ["font-normal", "font-medium", "font-semibold"],
       leading: ["leading-sm", "leading-base", "leading-lg"],
