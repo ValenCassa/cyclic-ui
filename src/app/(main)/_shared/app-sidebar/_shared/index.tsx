@@ -35,7 +35,7 @@ const AppSidebarItem = ({ className, ...props }: AppSidebarItemProps) => {
       variant="ghost"
       className={cn(
         "relative px-2 gap-1.5 rounded-lg w-full justify-start",
-        "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-left-[9999px] before:-right-[9999px]",
+        "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-inset-x-20",
         className,
       )}
       {...props}
@@ -51,7 +51,7 @@ const AppSidebarThreadedItem = ({ className, ...props }: AppSidebarThreadedItemP
       variant="ghost"
       className={cn(
         "relative px-2 gap-1.5 rounded-lg justify-start ml-5",
-        "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-left-[9999px] before:-right-[9999px]",
+        "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-inset-x-20",
         "after:content-[''] after:absolute after:inset-y-0 after:-left-[5px] after:w-px after:bg-[var(--border-color-base)]",
         className,
       )}
@@ -82,7 +82,7 @@ const AppSidebarGroupTrigger = ({ className, ...props }: AppSidebarGroupTriggerP
           variant="ghost"
           className={cn(
             "group/trigger relative text-sm px-1.5 gap-px rounded-lg w-full justify-start",
-            "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-left-[9999px] before:-right-[9999px]",
+            "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-inset-x-20",
             className,
           )}
           {...props}
@@ -139,7 +139,7 @@ const AppSidebarCollapsibleItemTrigger = ({
           variant="ghost"
           className={cn(
             "group/trigger relative px-2 gap-1.5 rounded-lg w-full justify-start",
-            "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-left-[9999px] before:-right-[9999px]",
+            "before:content-[''] before:absolute before:top-0 before:-bottom-px before:-inset-x-20",
             "[&_[data-trigger-indicator]]:-ml-[5px]",
             className,
           )}
@@ -162,7 +162,7 @@ const AppSidebarCollapsibleItemContents = ({
       keepMounted={keepMounted}
       className={cn(
         "w-full flex flex-col gap-px pl-[11px] relative",
-        "[&[hidden]:not([hidden='until-found'])]:hidden h-[var(--collapsible-panel-height)] overflow-hidden transition-all ease-out duration-[120ms]",
+        "[&[hidden]:not([hidden='until-found'])]:hidden h-[var(--collapsible-panel-height)] [clip-path:inset(0_-9999px)] transition-all ease-out duration-[120ms]",
         "opacity-100 scale-100 origin-top data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:h-0 data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98]",
         "[&>*]:shrink-0",
         className,
@@ -184,7 +184,7 @@ const AppSidebarGroupContents = ({
       keepMounted={keepMounted}
       className={cn(
         "w-full flex flex-col gap-px",
-        "[&[hidden]:not([hidden='until-found'])]:hidden h-[var(--collapsible-panel-height)] overflow-hidden transition-all ease-out duration-[120ms]",
+        "[&[hidden]:not([hidden='until-found'])]:hidden h-[var(--collapsible-panel-height)] [clip-path:inset(0_-9999px)] transition-all ease-out duration-[120ms]",
         "opacity-100 scale-100 origin-top data-[starting-style]:h-0 data-[starting-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[ending-style]:h-0 data-[ending-style]:opacity-0 data-[ending-style]:scale-[0.98]",
         "[&>*]:shrink-0",
         className,
