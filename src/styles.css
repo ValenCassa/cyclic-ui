@@ -29,6 +29,30 @@
   --font-sans: "InterVariable", ui-sans-serif, system-ui, sans-serif;
 
   /* --------------- Colors --------------- */
+  --color-neutral-50: var(--color-zinc-50);
+  --color-neutral-100: var(--color-zinc-100);
+  --color-neutral-200: var(--color-zinc-200);
+  --color-neutral-300: var(--color-zinc-300);
+  --color-neutral-400: var(--color-zinc-400);
+  --color-neutral-500: var(--color-zinc-500);
+  --color-neutral-600: var(--color-zinc-600);
+  --color-neutral-700: var(--color-zinc-700);
+  --color-neutral-800: var(--color-zinc-800);
+  --color-neutral-900: var(--color-zinc-900);
+  --color-neutral-950: var(--color-zinc-950);
+
+  --color-alpha-neutral-50: oklch(from var(--color-neutral-950) l c h / 0.04);
+  --color-alpha-neutral-100: oklch(from var(--color-neutral-950) l c h / 0.06);
+  --color-alpha-neutral-200: oklch(from var(--color-neutral-950) l c h / 0.1);
+  --color-alpha-neutral-300: oklch(from var(--color-neutral-950) l c h / 0.16);
+  --color-alpha-neutral-400: oklch(from var(--color-neutral-950) l c h / 0.24);
+  --color-alpha-neutral-500: oklch(from var(--color-neutral-950) l c h / 0.36);
+  --color-alpha-neutral-600: oklch(from var(--color-neutral-950) l c h / 0.5);
+  --color-alpha-neutral-700: oklch(from var(--color-neutral-950) l c h / 0.64);
+  --color-alpha-neutral-800: oklch(from var(--color-neutral-950) l c h / 0.78);
+  --color-alpha-neutral-900: oklch(from var(--color-neutral-950) l c h / 0.9);
+  --color-alpha-neutral-950: oklch(from var(--color-neutral-950) l c h / 1);
+
   --color-iris-50: oklch(0.974 0.012 276.101);
   --color-iris-100: oklch(0.949 0.024 278.37);
   --color-iris-200: oklch(0.899 0.05 279.108);
@@ -42,21 +66,22 @@
   --color-iris-950: oklch(0.243 0.055 275.587);
 
   /* --------------- Text Colors --------------- */
-  --text-color-base: var(--color-zinc-900);
-  --text-color-subtle: var(--color-zinc-600);
-  --text-color-light: var(--color-zinc-500);
-  --text-color-muted: var(--color-zinc-400);
+  --text-color-base: var(--color-neutral-900);
+  --text-color-subtle: var(--color-neutral-600);
+  --text-color-light: var(--color-neutral-500);
+  --text-color-muted: var(--color-neutral-400);
 
   /* --------------- Background Colors --------------- */
   --background-color-base: var(--color-white);
-  --background-color-muted: var(--color-zinc-200);
-  --background-color-subtle: var(--color-zinc-100);
-  --background-color-light: var(--color-zinc-50);
+  --background-color-muted: var(--color-neutral-200);
+  --background-color-subtle: var(--color-neutral-100);
+  --background-color-alpha-subtle: var(--color-alpha-neutral-50);
+  --background-color-light: var(--color-neutral-50);
   --background-color-body: #fcfcfc;
 
   /* --------------- Border Colors --------------- */
-  --border-color-base: oklch(from var(--color-zinc-900) l c h / 0.06);
-  --border-color-strong: oklch(from var(--color-zinc-900) l c h / 0.1);
+  --border-color-base: oklch(from var(--color-neutral-900) l c h / 0.06);
+  --border-color-strong: oklch(from var(--color-neutral-900) l c h / 0.1);
 
   /* --------------- Buttons --------------- */
 
@@ -68,7 +93,7 @@
 
   /* Button / Ghost */
   --background-color-button-ghost: transparent;
-  --background-color-button-ghost-hover: var(--background-color-muted);
+  --background-color-button-ghost-hover: var(--background-color-alpha-subtle);
   --text-color-button-ghost: var(--text-color-subtle);
   --text-color-button-ghost-hover: var(--text-color-base);
 
@@ -78,6 +103,20 @@
   --text-color-button-outlined: var(--text-color-light);
   --text-color-button-outlined-hover: var(--text-color-base);
   --border-color-button-outlined: var(--border-color-base);
+
+  /* --------------- Pill Tabs --------------- */
+  --background-color-pill-tab: var(--background-color-subtle);
+  --background-color-pill-tab-hover: var(--color-alpha-neutral-100);
+  --background-color-pill-tab-active: var(--background-color-base);
+  --text-color-pill-tab: var(--text-color-subtle);
+  --text-color-pill-tab-hover: var(--text-color-base);
+  --text-color-pill-tab-active: var(--text-color-base);
+
+  /* --------------- Menu --------------- */
+  --background-color-menu-item: transparent;
+  --background-color-menu-item-hover: var(--background-color-subtle);
+  --text-color-menu-item: var(--text-color-subtle);
+  --text-color-menu-item-hover: var(--text-color-base);
 
   /* --------------- Line Heights --------------- */
   --leading-*: initial;

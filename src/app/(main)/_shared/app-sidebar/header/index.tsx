@@ -5,7 +5,6 @@ import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Menu } from "@/components/ui/menu";
-import { TextSpacer } from "@/components/ui/text-spacer";
 import { AppSidebar } from "../_shared";
 
 export const AppSidebarHeader = () => {
@@ -30,29 +29,38 @@ export const AppSidebarHeader = () => {
           <Menu.Positioner align="start">
             <Menu.Popup className="min-w-[220px]">
               <Menu.Group>
-                <Menu.Label>
-                  <TextSpacer>Account</TextSpacer>
-                </Menu.Label>
+                <Menu.Label>Account</Menu.Label>
                 <Menu.List>
                   <Menu.Item>
                     <Menu.ItemMeta>
-                      <Menu.ItemText>
-                        <TextSpacer>Profile</TextSpacer>
-                      </Menu.ItemText>
-                      <Menu.ItemDescription>
-                        <TextSpacer>View and edit your profile</TextSpacer>
-                      </Menu.ItemDescription>
+                      <Menu.ItemText>Profile</Menu.ItemText>
+                      <Menu.ItemDescription>View and edit your profile</Menu.ItemDescription>
                     </Menu.ItemMeta>
                   </Menu.Item>
+                  <Menu.SubMenu>
+                    <Menu.SubMenuTrigger>
+                      <Menu.ItemText>Settings</Menu.ItemText>
+                    </Menu.SubMenuTrigger>
+                    <Menu.Portal>
+                      <Menu.SubMenuPositioner>
+                        <Menu.Popup className="min-w-[200px]">
+                          <Menu.List>
+                            <Menu.Item>
+                              <Menu.ItemText>Preferences</Menu.ItemText>
+                            </Menu.Item>
+                            <Menu.Item>
+                              <Menu.ItemText>Notifications</Menu.ItemText>
+                            </Menu.Item>
+                            <Menu.Item>
+                              <Menu.ItemText>Appearance</Menu.ItemText>
+                            </Menu.Item>
+                          </Menu.List>
+                        </Menu.Popup>
+                      </Menu.SubMenuPositioner>
+                    </Menu.Portal>
+                  </Menu.SubMenu>
                   <Menu.Item>
-                    <Menu.ItemText>
-                      <TextSpacer>Settings</TextSpacer>
-                    </Menu.ItemText>
-                  </Menu.Item>
-                  <Menu.Item>
-                    <Menu.ItemText>
-                      <TextSpacer>Log out</TextSpacer>
-                    </Menu.ItemText>
+                    <Menu.ItemText>Log out</Menu.ItemText>
                   </Menu.Item>
                 </Menu.List>
               </Menu.Group>

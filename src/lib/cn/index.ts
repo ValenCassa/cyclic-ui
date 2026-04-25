@@ -21,6 +21,11 @@ const twMergeConfig = {
         "text-button-ghost-hover",
         "text-button-outlined",
         "text-button-outlined-hover",
+        "text-pill-tab",
+        "text-pill-tab-hover",
+        "text-pill-tab-active",
+        "text-menu-item",
+        "text-menu-item-hover",
       ],
       "bg-color": [
         "bg-base",
@@ -34,6 +39,11 @@ const twMergeConfig = {
         "bg-button-ghost-hover",
         "bg-button-outlined",
         "bg-button-outlined-hover",
+        "bg-pill-tab",
+        "bg-pill-tab-hover",
+        "bg-pill-tab-active",
+        "bg-menu-item",
+        "bg-menu-item-hover",
       ],
       "border-color": ["border-base", "border-strong", "border-button-outlined"],
       shadow: [
