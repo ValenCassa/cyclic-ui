@@ -9,12 +9,17 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './app/__root'
+import { Route as mainmainDotlayoutRouteImport } from './app/(main)/(main).layout'
 import { Route as mainIndexDotpageRouteImport } from './app/(main)/index.page'
 
+const mainmainDotlayoutRoute = mainmainDotlayoutRouteImport.update({
+  id: '/_main',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const mainIndexDotpageRoute = mainIndexDotpageRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => mainmainDotlayoutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -25,34 +30,53 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof mainIndexDotpageRoute
+  '/_main': typeof mainmainDotlayoutRouteWithChildren
+  '/_main/': typeof mainIndexDotpageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
   to: '/'
-  id: '__root__' | '/'
+  id: '__root__' | '/_main' | '/_main/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  mainIndexDotpageRoute: typeof mainIndexDotpageRoute
+  mainmainDotlayoutRoute: typeof mainmainDotlayoutRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_main': {
+      id: '/_main'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof mainmainDotlayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_main/': {
+      id: '/_main/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof mainIndexDotpageRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof mainmainDotlayoutRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
+interface mainmainDotlayoutRouteChildren {
+  mainIndexDotpageRoute: typeof mainIndexDotpageRoute
+}
+
+const mainmainDotlayoutRouteChildren: mainmainDotlayoutRouteChildren = {
   mainIndexDotpageRoute: mainIndexDotpageRoute,
+}
+
+const mainmainDotlayoutRouteWithChildren =
+  mainmainDotlayoutRoute._addFileChildren(mainmainDotlayoutRouteChildren)
+
+const rootRouteChildren: RootRouteChildren = {
+  mainmainDotlayoutRoute: mainmainDotlayoutRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

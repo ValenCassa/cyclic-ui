@@ -16,7 +16,7 @@
     "custom/enforce-jsx-attribute-camelcase": "error",
     "custom/no-jsx-short-circuit": "error",
     "react/react-in-jsx-scope": "off",
-    "eslint/func-style": ["warn", "declaration", { "allowArrowFunctions": true }]
+    "func-style": ["warn", "declaration", { "allowArrowFunctions": true }]
   },
   "ignorePatterns": ["src/routeTree.gen.ts", "README.md", "tools"]
 }

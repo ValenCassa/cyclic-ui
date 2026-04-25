@@ -1,3 +1,5 @@
-import { index, rootRoute, route } from "@tanstack/virtual-file-routes";
+import { index, layout, rootRoute } from "@tanstack/virtual-file-routes";
 
-export const routes = rootRoute("__root.tsx", [route("/", [index("(main)/index.page.tsx")])]);
+export const routes = rootRoute("__root.tsx", [
+  layout("_main", "(main)/(main).layout.tsx", [index("(main)/index.page.tsx")]),
+]);
