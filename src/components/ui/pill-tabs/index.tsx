@@ -1,8 +1,6 @@
 import { Tabs as Base } from "@base-ui/react/tabs";
-import { mergeProps } from "@react-aria/utils";
 import type { ComponentProps } from "react";
 import { composeClassName, cn } from "@/lib/cn";
-import { usePressable } from "@/lib/hooks/use-pressable";
 import { TextSpacer, type TextSpacerProps } from "../text-spacer";
 
 /* ============ PillTabs.Root ============ */
@@ -18,21 +16,20 @@ const PillTabsList = ({ className, ...props }: PillTabsListProps) => {
 
 /* ============ PillTabs.Tab ============ */
 type PillTabsTabProps = ComponentProps<typeof Base.Tab>;
-const PillTabsTab = ({ className, disabled, ...props }: PillTabsTabProps) => {
-  const { interactionProps, dataAttrs } = usePressable({ isDisabled: disabled });
+const PillTabsTab = ({ className, ...props }: PillTabsTabProps) => {
   return (
     <Base.Tab
       className={composeClassName(
         cn(
-          "inline-flex gap-1 items-center justify-center px-2.5 h-7 rounded-full font-medium outline-none cursor-pointer border border-base",
+          "inline-flex gap-0.5 items-center justify-center text-sm px-2 h-7 rounded-full font-medium outline-none cursor-pointer border border-base",
           "bg-pill-tab text-pill-tab",
-          "not-data-active:data-hovered:bg-pill-tab-hover not-data-active:data-hovered:text-pill-tab-hover",
+          "not-data-active:hover:bg-pill-tab-hover not-data-active:hover:text-pill-tab-hover",
           "data-active:bg-pill-tab-active data-active:text-pill-tab-active data-active:shadow-border-base data-active:border-transparent",
-          "data-focus-visible:shadow-border-focus-visible",
+          "focus-visible:shadow-border-focus-visible data-active:focus-visible:shadow-border-focus-visible",
         ),
         className,
       )}
-      {...mergeProps(props, interactionProps, dataAttrs)}
+      {...props}
     />
   );
 };

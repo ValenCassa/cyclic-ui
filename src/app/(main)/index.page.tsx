@@ -1,10 +1,12 @@
 import { BellIcon } from "@/components/icons/bell-icon";
-import { IssuesIcon } from "@/components/icons/issues-icon";
+import { FilterIcon } from "@/components/icons/filter-icon";
+import { SidebarRightIcon } from "@/components/icons/sidebar-right-icon";
+import { SortIcon } from "@/components/icons/sort-icon";
 import { TeamIcon } from "@/components/icons/team-icon";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
-import { Page } from "@/components/ui/page";
+import { PageHeader } from "@/components/ui/page-header";
 import { PillTabs } from "@/components/ui/pill-tabs";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -15,7 +17,7 @@ export const Route = createFileRoute("/_main/")({
 function RouteComponent() {
   return (
     <>
-      <Page.Header>
+      <PageHeader.Root>
         <Breadcrumb.Root>
           <Breadcrumb.Item>
             <TeamIcon className="text-blue-500" />
@@ -23,19 +25,17 @@ function RouteComponent() {
           </Breadcrumb.Item>
           <Breadcrumb.Separator />
           <Breadcrumb.Item>
-            <IssuesIcon />
             <Button.Text>Issues</Button.Text>
           </Breadcrumb.Item>
         </Breadcrumb.Root>
         <IconButton.Root variant="base">
           <BellIcon />
         </IconButton.Root>
-      </Page.Header>
-      <Page.Header>
+      </PageHeader.Root>
+      <PageHeader.Root>
         <PillTabs.Root defaultValue="all">
           <PillTabs.List>
             <PillTabs.Tab value="all">
-              <IssuesIcon />
               <PillTabs.Text>All issues</PillTabs.Text>
             </PillTabs.Tab>
             <PillTabs.Tab value="active">
@@ -46,7 +46,18 @@ function RouteComponent() {
             </PillTabs.Tab>
           </PillTabs.List>
         </PillTabs.Root>
-      </Page.Header>
+        <PageHeader.Group>
+          <IconButton.Root variant="base">
+            <FilterIcon />
+          </IconButton.Root>
+          <IconButton.Root variant="base">
+            <SortIcon />
+          </IconButton.Root>
+          <IconButton.Root variant="base">
+            <SidebarRightIcon />
+          </IconButton.Root>
+        </PageHeader.Group>
+      </PageHeader.Root>
     </>
   );
 }

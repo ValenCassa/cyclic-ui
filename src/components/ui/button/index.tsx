@@ -8,33 +8,29 @@ const buttonRootVariants = variants({
   base: [
     "inline-flex items-center justify-center font-medium rounded-full outline-none",
     "not-[[data-tooltip-trigger]]:data-popup-open:shadow-border-focused",
-    "data-focus-visible:shadow-border-focus-visible",
+    "focus-visible:shadow-border-focus-visible",
     "aria-disabled:opacity-50 aria-disabled:cursor-not-allowed",
 
     "[&_svg:not([class*='text-'])]:text-light",
     "not-[[data-tooltip-trigger]]:data-popup-open:[&_svg:not([class*='text-'])]:text-inherit",
-    "data-hovered:[&_svg:not([class*='text-'])]:text-inherit data-focused:[&_svg:not([class*='text-'])]:text-inherit data-focus-visible:[&_svg:not([class*='text-'])]:text-inherit data-is-pressed:[&_svg:not([class*='text-'])]:text-inherit!",
-    "data-pressed:[&_svg:not([class*='text-'])]:text-inherit data-pressed:shadow-border-focused",
+    "hover:[&_svg:not([class*='text-'])]:text-inherit focus-visible:[&_svg:not([class*='text-'])]:text-inherit active:[&_svg:not([class*='text-'])]:text-inherit!",
   ],
   variants: {
     variant: {
       base: [
         "bg-button-base text-button-base shadow-border-base",
-        "data-hovered:bg-button-base-hover data-hovered:text-button-base-hover",
-        "data-pressed:text-button-base-hover",
-        "data-is-pressed:text-button-base data-is-pressed:bg-button-base-hover",
+        "hover:bg-button-base-hover hover:text-button-base-hover",
+        "active:text-button-base active:bg-button-base-hover",
       ],
       ghost: [
         "bg-button-ghost text-button-ghost",
-        "data-hovered:bg-button-ghost-hover data-hovered:text-button-ghost-hover",
-        "data-pressed:text-button-ghost-hover",
-        "data-is-pressed:text-button-ghost-hover data-is-pressed:bg-button-ghost-hover",
+        "hover:bg-button-ghost-hover hover:text-button-ghost-hover",
+        "active:text-button-ghost-hover active:bg-button-ghost-hover",
       ],
       outlined: [
         "bg-button-outlined text-button-outlined border border-button-outlined",
-        "data-hovered:bg-button-outlined-hover data-hovered:text-button-outlined-hover",
-        "data-pressed:text-button-outlined-hover",
-        "data-is-pressed:text-button-outlined-hover data-is-pressed:bg-button-outlined-hover",
+        "hover:bg-button-outlined-hover hover:text-button-outlined-hover",
+        "active:text-button-outlined-hover active:bg-button-outlined-hover",
       ],
     },
     size: {
