@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",
+    "@floating-ui/react": "^0.27.19",
     "@react-aria/utils": "^3.34.0",
     "@tailwindcss/vite": "^4.1.18",
     "@tanstack/react-devtools": "latest",
@@ -22,6 +23,7 @@
     "@tanstack/react-start": "latest",
     "@tanstack/router-plugin": "^1.132.0",
     "@tanstack/virtual-file-routes": "^1.161.7",
+    "chrono-node": "^2.9.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.545.0",
     "react": "^19.2.0",

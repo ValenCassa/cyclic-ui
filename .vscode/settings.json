@@ -17,7 +17,5 @@
     "source.fixAll.oxc": "explicit"
   },
   "tailwindCSS.classFunctions": ["variants", "cn", "composeClassName", "tv", "cva"],
-  "tailwindCSS.experimental.classRegex": [
-    ["variants\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]
-  ]
+  "tailwindCSS.experimental.classRegex": [["variants\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"]]
 }
